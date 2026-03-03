@@ -1,0 +1,240 @@
+body{
+margin:0;
+padding:0;
+background:#ff85c1;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+/* PASSWORD */
+#passwordScreen{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+#passwordScreen input{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+#passwordScreen button{
+padding:10px 20px;
+border:none;
+background:#ff1a75;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+#errorMsg{
+color:red;
+}
+
+/* ENVELOPE */
+.envelope-container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.envelope{
+position:relative;
+width:420px;
+height:270px;
+background:#ff4d94;
+border-radius:12px;
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:210px solid transparent;
+border-right:210px solid transparent;
+border-bottom:135px solid #ff1a75;
+top:-135px;
+transition:1s;
+}
+
+.stamp{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:45px;
+background:white;
+width:85px;
+height:85px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+cursor:pointer;
+}
+/* letter section */
+.letter{
+position:absolute;
+width:380px;
+height:auto; /* allow dynamic height */
+min-height:420px; /* original size */
+background:white;
+top:-40px;
+left:20px;
+border-radius:12px;
+transform:translateY(180px);
+opacity:0;
+transition:1s, height 0.5s ease; /* smooth expansion */
+box-shadow:0 15px 25px rgba(0,0,0,0.4);
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:10px;
+box-sizing:border-box;
+}
+
+/* IMAGE SECTION */
+.image-container{
+width:100%;
+height:230px;   /* fixed px instead of % (important fix) */
+display:flex;
+gap:10px;
+justify-content:center;
+align-items:center;
+}
+
+.image-container img{
+width:50%;
+height:100%;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 0 15px #ff4da6, 0 0 30px #ff80bf;
+}
+
+.single-image img{
+width:80% !important;
+height:100%;
+}
+
+.image-container img{
+width:50%;
+height:100%;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 0 15px #ff4da6, 0 0 30px #ff80bf;
+}
+
+/* SINGLE IMAGE MODE */
+.single-image img{
+width:80% !important;
+height:100%;
+}
+
+/* TEXT */
+.paper-text{
+width:100%;
+min-height:60px;
+height:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+font-size:18px;
+color:#b30059;
+font-weight:bold;
+text-align:center;
+word-wrap:break-word;
+}
+
+#nextBtn, #proposalButtons button{
+padding:8px 20px;
+margin:5px;
+border:none;
+background:#ff1a75;
+color:white;
+font-size:16px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* FINAL */
+#finalProposal{
+margin-top:10px;
+color:#b30059;
+font-weight:bold;
+text-align:center;
+}
+
+.celebration{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+}
+
+.ring{
+font-size:45px;
+animation:ringPop 1s infinite alternate;
+}
+
+.flowers{
+font-size:40px;
+animation:flowerBounce 1s infinite alternate;
+}
+
+@keyframes ringPop{
+from{ transform:scale(1); }
+to{ transform:scale(1.3); }
+}
+
+@keyframes flowerBounce{
+from{ transform:translateY(0); }
+to{ transform:translateY(-10px); }
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+transform:translateY(-100px);
+opacity:1;
+}
+/* HEART RAIN BACKGROUND */
+#heartRain{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:0; /* Behind everything */
+}
+
+.heart{
+position:absolute;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10px) rotate(0deg);
+}
+100%{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+
+/* Make envelope above hearts */
+.envelope-container{
+z-index:2;
+position:absolute;
+}
